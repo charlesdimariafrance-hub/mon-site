@@ -122,6 +122,7 @@ button { font: inherit; cursor: pointer; }
 <header class="top">
   <div class="top__in">
     <a class="back" href="../">← Che, on danse!</a>
+    <a class="back" href="https://atelier-choregraphie.vercel.app/" style="margin-left:1.2em" title="Atelier de chorégraphie : éditeur cinétique et portée Laban (tecla T)">Taller de coreografía →</a>
     <h1>Coreografías <em>Berisso</em></h1>
     <p>Elegí una figura y tocá ▶. Los bailarines se mueven con la música; podés ir más lento o saltar a una parte.</p>
   </div>
@@ -441,6 +442,7 @@ document.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); toggle(); }
   if (e.code === 'ArrowRight') seek(cur + 2);
   if (e.code === 'ArrowLeft') seek(cur - 2);
+  if (e.code === 'KeyT' && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = 'https://atelier-choregraphie.vercel.app/';
 });
 
 fetch('coreo.json').then(r => r.json()).then(d => {
