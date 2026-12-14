@@ -41,6 +41,26 @@
       "source": "/noche",
       "destination": "/noche.html",
       "permanent": false
+    },
+    {
+      "source": "/circle-player",
+      "destination": "https://charlesdimariafrance-hub.github.io/carnet-che-on-danse/",
+      "permanent": false
+    },
+    {
+      "source": "/circle-player/",
+      "destination": "https://charlesdimariafrance-hub.github.io/carnet-che-on-danse/",
+      "permanent": false
+    },
+    {
+      "source": "/circleplayer",
+      "destination": "https://charlesdimariafrance-hub.github.io/carnet-che-on-danse/",
+      "permanent": false
+    },
+    {
+      "source": "/circle",
+      "destination": "https://charlesdimariafrance-hub.github.io/carnet-che-on-danse/",
+      "permanent": false
     }
   ]
 }
