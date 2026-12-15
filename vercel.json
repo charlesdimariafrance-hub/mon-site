@@ -61,6 +61,21 @@
       "source": "/circle",
       "destination": "https://charlesdimariafrance-hub.github.io/carnet-che-on-danse/",
       "permanent": false
+    },
+    {
+      "source": "/pavane-fr",
+      "destination": "https://atelier-choregraphie.vercel.app/danse.html?d=0a219cbf-209e-4830-8a88-cb23e71a4d07",
+      "permanent": false
+    },
+    {
+      "source": "/pavanefr",
+      "destination": "https://atelier-choregraphie.vercel.app/danse.html?d=0a219cbf-209e-4830-8a88-cb23e71a4d07",
+      "permanent": false
+    },
+    {
+      "source": "/pavane",
+      "destination": "https://atelier-choregraphie.vercel.app/danse.html?d=0a219cbf-209e-4830-8a88-cb23e71a4d07",
+      "permanent": false
     }
   ]
 }
