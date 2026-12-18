@@ -58,6 +58,9 @@ em { font-style: italic; }
 .utility a { text-decoration: none; }
 .utility a:hover { color: var(--paper); text-decoration: underline; }
 .utility__left, .utility__right { display: flex; gap: 20px; }
+.utility__bal { display: flex; gap: 14px; padding-left: 20px; border-left: 1px solid rgba(201,211,226,.25); font-family: Georgia, serif; font-style: italic; }
+.utility__bal a { color: #D9B86A; }
+@media (max-width: 560px) { .utility__bal { padding-left: 12px; gap: 10px; } }
 @media (max-width: 560px) { .utility__right a:last-child { display: none; } }
 
 /* Cabecera */
