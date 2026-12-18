@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Grand Bal — maqueta</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, festivo, sobrio · IDEA: programa de festival impreso · PICTURE: el programa mismo · COLOUR/TYPE: marino, rojo, cielo; Bodoni + Work Sans · LAYOUT: bandas a todo ancho */
+:root{--ink:#18233A;--paper:#fff;--mist:#EDF1F6;--line:#D5DCE6;--accent:#A8262F;--sky:#8DBBE3;--text:#22304A;--muted:#5A6880;
+--serif:"Bodoni Moda",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;--wrap:1100px;--g:clamp(16px,4vw,40px)}
+body.ed-ros{--accent:#2E7D5B;--sky:#A8DBC2}
+body.ed-his{--accent:#8A5A1F;--ink:#2A1E14;--mist:#F4EEE6;--sky:#E2B985}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:400 17px/1.6 var(--sans);color:var(--text);background:var(--paper);padding-bottom:64px;overflow-x:clip}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--g)}
+.demo{background:#FFF4D6;color:#6B4A00;text-align:center;font-size:.82rem;padding:5px}
+.header{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);z-index:5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap}
+.brand{font:italic 400 1.4rem var(--serif);color:var(--ink);white-space:nowrap;cursor:pointer}
+.nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--ink);font-size:.95rem;cursor:pointer}
+.nav a.on{color:var(--accent);font-weight:500}.nav a.pr{border:1px solid var(--line);padding:2px 10px}
+.lang button{border:1px solid var(--line);background:none;padding:3px 7px;font:500 .78rem var(--sans);cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabbar{display:none}
+@media(max-width:760px){.nav{display:none}.tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+.tabbar a{flex:1;text-align:center;padding:12px 2px;font-size:.72rem;color:var(--ink);text-decoration:none;cursor:pointer}.tabbar a.on{color:var(--accent);font-weight:600}}
+.btn{display:inline-block;padding:.75em 1.3em;border-radius:2px;text-decoration:none;font:500 .95rem var(--sans);border:1px solid transparent;cursor:pointer}
+.btn--red{background:var(--accent);color:#fff}.btn--line{border-color:var(--ink);color:var(--ink);background:transparent}.btn--ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}
+.ed{border:1px solid var(--line);background:#fff;padding:8px 10px;text-align:left;cursor:pointer;font:500 .85rem var(--sans);color:var(--ink)}
+.ed small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}.ed.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.hero{background:var(--ink);color:#fff;padding:clamp(56px,10vw,120px) 0 clamp(44px,7vw,80px);background-image:radial-gradient(ellipse at 85% 15%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 55%)}
+.kick{font:italic 400 1.1rem var(--serif);color:var(--sky);margin:0 0 .5rem}
+.hero h1{font:400 clamp(2.6rem,8vw,6rem)/.98 var(--serif);margin:0 0 .4rem}
+.hero .sub{font:italic 400 clamp(1.1rem,2.4vw,1.5rem) var(--serif);margin:0 0 1.2rem;color:#E6ECF4}
+.facts{list-style:none;padding:0;margin:0 0 1.8rem;display:flex;flex-wrap:wrap;gap:6px 26px;color:#E6ECF4}.facts b{color:#fff;font-weight:500}
+.sec{padding:clamp(44px,7vw,80px) 0}.sec--mist{background:var(--mist)}
+.h2{font:400 clamp(1.8rem,4vw,2.8rem)/1.1 var(--serif);color:var(--ink);margin:0 0 1.2rem}
+.lede{font-size:1.08rem;color:var(--muted);max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);padding:18px;position:relative}
+.card h3{font:400 1.35rem/1.15 var(--serif);color:var(--ink);margin:4px 0 6px}
+.tag{font-size:.8rem;font-weight:500;color:var(--accent)}.tag--wait{color:#8A6200}.tag--done{color:var(--muted)}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.ini{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--mist);font:400 1.4rem var(--serif);color:var(--ink);border:1px solid var(--line)}
+.prof{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.chip{border:1px solid var(--line);background:#fff;padding:7px 14px;cursor:pointer;font:500 .9rem var(--sans);color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding:14px 0}
+.slot .h{font:400 1.1rem var(--serif);color:var(--accent);white-space:nowrap}.fav{background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}.fav.on{color:var(--accent)}
+.slot.bal{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.price{font:400 1.6rem var(--serif);color:var(--ink);margin:.4rem 0 0}.price small{display:block;font:400 .85rem var(--sans);color:var(--muted)}
+.social{display:flex;gap:12px;flex-wrap:wrap}
+.footer{background:#111A2C;color:#AEB9CB;padding:36px 0;font-size:.9rem}.footer a{color:#fff}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+#msg,#pmsg{color:var(--accent);font-weight:500;min-height:1.4em}
+.pband{background:var(--ink);color:#fff;padding:28px 0}.pband h2{font:400 clamp(1.6rem,3.5vw,2.4rem) var(--serif);margin:0 0 .3rem}.pband p{margin:0;color:#D8E0EC}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+.cmp>div{padding:12px 14px;border-bottom:1px solid var(--line)}.cmp .l{background:var(--mist)}.cmp .hd{font-weight:600;color:var(--ink);background:#fff;border-bottom:2px solid var(--ink)}
+.cmp b{display:block;color:var(--ink);font-weight:500}.cmp .t{color:var(--accent);font:400 1rem var(--serif)}
+textarea,input,select{width:100%;font:400 16px var(--sans);padding:9px 10px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--text)}
+textarea:focus,input:focus,select:focus,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}.form label{font-size:.9rem;font-weight:500;color:var(--ink)}
+ol.q{padding-left:1.3em;max-width:72ch}ol.q li{margin:.35em 0}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}.cmp .hd.r{display:none}.slot{grid-template-columns:84px 1fr auto}}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:6px 10px;background:#fff4d6;color:#5a4300;font:600 13px/1.3 system-ui,sans-serif;border-bottom:1px solid #e9d9a6">
+<span>Versión provisoria · Version provisoire</span>
+<a href="/grand-bal/" style="color:#002654">Le Grand Bal</a><a href="/grand-bal-historique/" style="color:#002654">Le Grand Bal histórico</a><a href="/" style="color:#002654">cheondanse.com</a></div>
+
+<div class="demo" data-t="demo"></div>
+<header class="header"><div class="wrap">
+ <div class="row">
+  <span class="brand" id="brand" data-go="inicio"></span>
+  <nav class="nav" id="nav"></nav>
+  <div class="lang" id="lang"><button data-l="es">ES</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+ </div>
+ <div class="eds" id="eds"></div>
+</div></header>
+<main id="main"></main>
+<nav class="tabbar" id="tabbar"></nav>
+<footer class="footer"><div class="wrap" id="pie"></div></footer>
+
+<script>
+{
+const T={
+es:{demo:'Maqueta · nombres, horarios y precios a confirmar · no publicada',inicio:'Inicio',programa:'Programa',explorar:'Explorar',entradas:'Entradas',misentradas:'Mis entradas',profes:'Profes',
+ reservar:'Reservar mi lugar',verprog:'Ver el programa',sub:'Festival de Danzas Tradicionales del Mundo',
+ desc:'Dos fines de semana para viajar por el mundo a través de la danza, la música y las culturas populares. Ocho danzas, talleres en cuatro salas a la vez y un baile cada noche. Cada danza se enseña antes de bailarla, sin experiencia previa.',
+ destacados:'Lo que vas a vivir',d1:'Talleres de ocho danzas del mundo',d2:'Un baile con música en vivo cada noche',d3:'Cuatro salas de taller a la vez',d4:'Para todas las edades',
+ primerdia:'El primer día',quien:'Quiénes intervienen',siguenos:'Seguinos',vertodo:'Ver todo',
+ inter:'Intervinientes',musicos:'Músicos',anexos:'Eventos anexos',antes:'Camino al Grand Bal',lugar:'Lugar',
+ todo:'Todo',online:'Clases online',presencial:'Clases presenciales',bailes:'Bailes',
+ entradasT:'Elegí tu pase',adefinir:'Precio a definir',preventa:'en preventa hasta el 31 de marzo de 2027',luego:'luego',pagar:'Reservar',
+ sinentradas:'Todavía no tenés entradas. Cuando reserves, aparecen acá con su código QR.',favs:'Mi programa (favoritos)',
+ sinfavs:'Marcá ★ en el programa para armar tu recorrido.',realizado:'Realizado',proximo:'Próximo',aconf:'A confirmar',
+ maqueta:'Maqueta: aquí se abriría la venta (Passline, a confirmar).',sedeprev:'Sede prevista',alternativa:'Alternativas',porcompletar:'Por completar',
+ ptit:'Espacio de los profesores',pint:'Cada profe ve la propuesta del equipo a la izquierda y escribe su versión a la derecha. Se corrige por etapas.',
+ elegi:'Elegí tu danza',horas:'horas de taller',propuesta:'Propuesta',tuver:'Tu versión',vacio:'Dejalo vacío si está bien',
+ nombre:'Nombre completo',contacto:'Contacto (WhatsApp o email)',bio:'Presentación corta (3 líneas)',musica:'Música',obs:'Otras observaciones',
+ enviar:'Enviar mi versión',guardado:'Maqueta: guardado solo en este navegador. En la versión real, llega al equipo.',
+ pq:'Para el equipo: preguntas a Passline',vivo:'En vivo',grab:'Grabada',adef:'A definir'},
+fr:{demo:'Maquette · noms, horaires et prix à confirmer · non publiée',inicio:'Accueil',programa:'Programme',explorar:'Explorer',entradas:'Billetterie',misentradas:'Mes billets',profes:'Profs',
+ reservar:'Réserver ma place',verprog:'Voir le programme',sub:'Festival de danses traditionnelles du monde',
+ desc:'Deux week-ends pour voyager à travers le monde par la danse, la musique et les cultures populaires. Huit danses, des ateliers dans quatre salles à la fois et un bal chaque soir. Chaque danse est apprise avant d’être dansée, sans expérience préalable.',
+ destacados:'Ce que vous allez vivre',d1:'Ateliers de huit danses du monde',d2:'Un bal avec musique live chaque soir',d3:'Quatre salles d’atelier en même temps',d4:'Pour tous les âges',
+ primerdia:'Le premier jour',quien:'Les intervenants',siguenos:'Suivez-nous',vertodo:'Tout voir',
+ inter:'Intervenants',musicos:'Musiciens',anexos:'Événements annexes',antes:'En route vers le Grand Bal',lugar:'Lieu',
+ todo:'Tout',online:'Cours en ligne',presencial:'Cours en présentiel',bailes:'Bals',
+ entradasT:'Choisissez votre pass',adefinir:'Prix à définir',preventa:'en prévente jusqu’au 31 mars 2027',luego:'ensuite',pagar:'Réserver',
+ sinentradas:'Vous n’avez pas encore de billets. Après réservation, ils apparaissent ici avec leur QR code.',favs:'Mon programme (favoris)',
+ sinfavs:'Cochez ★ dans le programme pour composer votre parcours.',realizado:'Passé',proximo:'À venir',aconf:'À confirmer',
+ maqueta:'Maquette : ici s’ouvrirait la vente (Passline, à confirmer).',sedeprev:'Lieu prévu',alternativa:'Alternatives',porcompletar:'À compléter',
+ ptit:'Espace des professeurs',pint:'Chaque prof voit la proposition de l’équipe à gauche et écrit sa version à droite. On corrige par étapes.',
+ elegi:'Choisissez votre danse',horas:'heures d’atelier',propuesta:'Proposition',tuver:'Votre version',vacio:'Laissez vide si ça vous va',
+ nombre:'Nom complet',contacto:'Contact (WhatsApp ou email)',bio:'Courte présentation (3 lignes)',musica:'Musique',obs:'Autres remarques',
+ enviar:'Envoyer ma version',guardado:'Maquette : enregistré seulement dans ce navigateur. Dans la vraie version, ça arrive à l’équipe.',
+ pq:'Pour l’équipe : questions à Passline',vivo:'Live',grab:'Enregistrée',adef:'À définir'},
+en:{demo:'Mock-up · names, times and prices to be confirmed · not published',inicio:'Home',programa:'Programme',explorar:'Explore',entradas:'Tickets',misentradas:'My tickets',profes:'Teachers',
+ reservar:'Book my place',verprog:'See the programme',sub:'Festival of Traditional Dances of the World',
+ desc:'Two weekends to travel the world through dance, music and folk cultures. Eight dances, workshops in four rooms at once and a ball every night. Each dance is taught before it is danced, no experience needed.',
+ destacados:'What you will experience',d1:'Workshops in eight world dances',d2:'A ball with live music every night',d3:'Four workshop rooms at once',d4:'For all ages',
+ primerdia:'Day one',quien:'Who takes part',siguenos:'Follow us',vertodo:'See all',
+ inter:'Teachers',musicos:'Musicians',anexos:'Side events',antes:'Road to the Grand Bal',lugar:'Venue',
+ todo:'All',online:'Online classes',presencial:'In-person classes',bailes:'Balls',
+ entradasT:'Choose your pass',adefinir:'Price to be set',preventa:'early bird until 31 March 2027',luego:'then',pagar:'Book',
+ sinentradas:'No tickets yet. Once booked, they appear here with their QR code.',favs:'My programme (favourites)',
+ sinfavs:'Tap ★ in the programme to build your own route.',realizado:'Past',proximo:'Upcoming',aconf:'To be confirmed',
+ maqueta:'Mock-up: ticket sales would open here (Passline, to be confirmed).',sedeprev:'Planned venue',alternativa:'Alternatives',porcompletar:'To be completed',
+ ptit:'Teachers’ space',pint:'Each teacher sees the team’s proposal on the left and writes their own version on the right. We correct in stages.',
+ elegi:'Choose your dance',horas:'workshop hours',propuesta:'Proposal',tuver:'Your version',vacio:'Leave empty if it is fine',
+ nombre:'Full name',contacto:'Contact (WhatsApp or email)',bio:'Short bio (3 lines)',musica:'Music',obs:'Other remarks',
+ enviar:'Send my version',guardado:'Mock-up: saved in this browser only. In the real version, it reaches the team.',
+ pq:'For the team: questions for Passline',vivo:'Live',grab:'Recorded',adef:'To be decided'}};
+
+const DZ=[['Danzas francesas','Charles y Géraldine','C·G','Francia · Che, on danse!'],['Danzas escocesas','Solange','S','Escocia'],['Danzas griegas','Nico','N','Grecia'],['Danzas rumanas','Trixie','T','Rumania'],
+ ['Danzas italianas','Florencia','F','Italia'],['Forró','Laura','L','Brasil'],['Danzas danesas','Graciela (a confirmar)','G','Dinamarca'],['Por confirmar (¿swing?)','Por confirmar','?','8ª danza a definir']];
+const BALSALA='Sala grande (+ 2ª sala si hay mucha gente)';
+function genProg(){
+ const G1=DZ.slice(0,4),G2=DZ.slice(4),LV=[0,['Iniciación','Primeras danzas','Repaso para el baile'],['Nivel 2','Repertorio','Repaso para el baile'],['Técnica y estilo','Repertorio','Repaso para el baile'],['Repertorio avanzado','Coreografía colectiva','Ensayo para Le Grand Bal']];
+ const days=[['1º','Vie 22','Viernes 22 de octubre'],['1º','Sáb 23','Sábado 23 de octubre'],['1º','Dom 24','Domingo 24 de octubre'],['2º','Vie 29','Viernes 29 de octubre'],['2º','Sáb 30','Sábado 30 de octubre'],['2º','Dom 31','Domingo 31 de octubre']];
+ let n=0;return days.map(([fs,dia,fecha])=>{const s=[];
+  const cls=(h,g,lab,sh)=>g.forEach((d,i)=>s.push({h,t:d[0]+' · '+lab,q:d[1],sala:'Sala '+((i+sh)%4+1),dz:d[0]}));
+  const bal=name=>s.push({h:'21:00–01:00',t:name,q:'Músicos a confirmar',sala:BALSALA,bal:1});
+  if(dia.startsWith('Vie')){cls('19:00–21:00',fs==='1º'?G1:G2,'Descubrimiento (abierto a todos)',0);bal(fs==='1º'?'Bal de apertura':'Bal');}
+  else{n++;const L=LV[n],[a,b]=n%2?[G1,G2]:[G2,G1];
+   cls('09:00–11:00',a,L[0],n);cls('11:00–13:00',b,L[0],n);s.push({h:'13:00–14:00',t:'Pausa almuerzo',q:'',sala:''});
+   cls('14:00–16:00',a,L[1],n+1);cls('16:00–18:00',b,L[1],n+1);cls('18:00–19:30',a,L[2],n+2);cls('19:30–21:00',b,L[2],n+2);
+   bal(n===4?'Le Grand Bal (cierre)':'Bal');}
+  return {dia,fecha:fecha+' de 2027 · '+fs+' fin de semana',slots:s}})}
+const vacio=()=>[1,2,3,4].map(i=>({dia:'Día '+i,fecha:'Fecha a completar',slots:[{h:'—',t:'Programa por completar',q:'',sala:''}]}));
+const ED={
+ ba:{css:'',nombre:'Le Grand Bal 2027',corto:'Buenos Aires',sub2:'Edición principal',fechas:'22–24 y 29–31 de octubre de 2027',lugar:'Palacio Libertad (ex CCK) · Sarmiento 151, CABA',prog:genProg(),
+  musicos:[['Isabelle Bazin','Acordeón diatónico · Francia','Tocó en la Noche de Danzas Francesas · festival a confirmar']],
+  anexos:[['online','Clases online de los lunes','Che, on danse! · Zoom','proximo'],['presencial','Clase de danzas rumanas','Trixie · fecha y lugar a confirmar','aconf'],['bailes','Petit bal · San Telmo','Domingo 22 de noviembre de 2026 · 17 h','realizado']],
+  antes:[['Brunch & Bal','25 de octubre de 2026 · Villa Devoto','realizado'],['Noche de Danzas Francesas','Viernes 20 de noviembre de 2026 · Espacio Hamsa · con Isabelle Bazin','realizado'],['Brunch & Bal','Domingo 6 de diciembre de 2026 · 10 a 14 h · Área Mística, Villa Devoto','proximo'],
+   ['Bistrot Bal','Fecha y lugar a confirmar','aconf'],['Petits bals','Durante 2027 · fechas a confirmar','aconf'],['Viaje al Grand Bal de l’Europe (Francia)','Julio-agosto de 2027 · un grupo de alumnos que vuelve como embajador','aconf'],['Alumnos embajadores por danza','Cada comunidad promociona el festival','aconf']],
+  sede:['Palacio Libertad (ex CCK)','Sarmiento 151, Ciudad Autónoma de Buenos Aires'],alt:'Palacio Balcarce · Centro Asturiano (Solís 475)'},
+ ros:{css:'ed-ros',nombre:'Le Grand Bal Rosario',corto:'Rosario',sub2:'Segunda sede',fechas:'Fechas a completar',lugar:'Rosario · lugar a completar',prog:vacio(),musicos:[],anexos:[],antes:[],sede:['Lugar a completar','Rosario'],alt:''},
+ his:{css:'ed-his',nombre:'Le Grand Bal histórico',corto:'Histórico',sub2:'Otro evento',fechas:'Fechas a completar',lugar:'Lugar a completar',prog:vacio(),musicos:[],anexos:[],antes:[],sede:['Lugar a completar',''],alt:''}};
+const PASES=[['Pase completo','Los dos fines de semana: talleres, bailes y espectáculos',300000,400000],['Pase 1 fin de semana','Viernes, sábado y domingo de un fin de semana',200000,250000],['Pase 1 día','Un sábado o un domingo, todo incluido',0,120000],
+ ['Viernes noche','Taller de las 19 h y baile',0,60000],['Un baile','Solo el baile de la noche',0,20000],['Pase estudiante','Tarifa reducida con credencial',0,0]];
+const PQ=['¿Es gratis para el organizador? ¿Quién paga el cargo por servicio y cuánto es?','¿Cuándo recibimos el dinero: antes o después del evento?','¿Qué medios de pago aceptan: Mercado Pago, cuotas, transferencia?','¿Se pueden crear pases de varios días (completo, fin de semana, día, baile suelto)?','¿Preventa con fecha límite y cambio automático de precio?','¿Tarifa estudiante con control de credencial?','¿Cupo por pase y cupo total?','¿Control con QR en la puerta? ¿La misma entrada sirve varios días?','¿Qué pasa si se cancela o cambia una fecha?','¿Podemos vender desde nuestro sitio (botón o widget)?','¿Recibimos la lista de compradores para comunicarnos con ellos?','¿Se puede comprar desde el extranjero?','¿Quién emite la factura?','¿Códigos de descuento para grupos y embajadores?'];
+
+let L='es',E='ba',V='inicio',DIA=0,FIL='todo',SUB='inter',PI=0,favs=new Set(),store={};
+try{favs=new Set(JSON.parse(localStorage.getItem('lgb_favs')||'[]'))}catch(e){}
+try{store=JSON.parse(localStorage.getItem('lgb_profes')||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>T[L][k]||k,$=id=>document.getElementById(id),pesos=n=>'$ '+n.toLocaleString('es-AR');
+const st=s=>s==='realizado'?'<span class="tag tag--done">'+t('realizado')+'</span>':s==='proximo'?'<span class="tag">'+t('proximo')+'</span>':'<span class="tag tag--wait">'+t('aconf')+'</span>';
+const card=(h,m,top='')=>`<div class="card">${top}<h3>${h}</h3><p class="meta">${m}</p></div>`;
+const vacioMsg=()=>`<p class="lede">${t('porcompletar')}.</p>`;
+const meta=s=>[s.sala,s.q].filter(Boolean).join(' · ');
+
+function inicio(e){const d=e.prog[0];return `
+<section class="hero"><div class="wrap">
+ <p class="kick">${e.corto} · ${e.sub2}</p><h1>${e.nombre}</h1><p class="sub">${t('sub')}</p>
+ <ul class="facts"><li><b>${e.fechas}</b></li><li>${e.lugar}</li></ul>
+ <a class="btn btn--red" data-go="entradas">${t('reservar')}</a> <a class="btn btn--ghost" data-go="programa">${t('verprog')}</a>
+</div></section>
+<section class="sec"><div class="wrap"><p class="lede" style="font-size:1.2rem;color:var(--text)">${t('desc')}</p>
+ <div class="grid" style="margin-top:28px">${['d1','d2','d3','d4'].map(k=>card(t(k),'')).join('')}</div></div></section>
+<section class="sec sec--mist"><div class="wrap"><h2 class="h2">${t('primerdia')} · ${d.fecha}</h2>
+ ${d.slots.map(s=>`<div class="slot${s.bal?' bal':''}"><span class="h">${s.h}</span><div><b>${s.t}</b><p class="meta">${meta(s)}</p></div><span></span></div>`).join('')}
+ <p><a class="btn btn--line" data-go="programa" style="margin-top:16px">${t('vertodo')}</a></p></div></section>
+<section class="sec"><div class="wrap"><h2 class="h2">${t('quien')}</h2>${E==='ba'?equipo():vacioMsg()}</div></section>
+<section class="sec sec--mist"><div class="wrap"><h2 class="h2">${t('siguenos')}</h2><div class="social">
+ <a class="btn btn--line" href="https://www.instagram.com/legrandbal/" target="_blank" rel="noopener">Instagram</a>
+ <a class="btn btn--line" href="https://www.youtube.com/@legrandbal" target="_blank" rel="noopener">YouTube</a>
+ <a class="btn btn--line" href="#" onclick="return false">Facebook</a><a class="btn btn--line" href="#" onclick="return false">TikTok</a></div>
+ <p class="note">Enlaces a confirmar.</p></div></section>`}
+const equipo=()=>`<div class="grid">${DZ.map(p=>`<div class="card prof"><div class="ini">${p[2]}</div><h3>${p[1]}</h3><p class="meta">${p[0]} · ${p[3]}</p></div>`).join('')}</div>`;
+
+function programa(e){const d=e.prog[DIA];return `<section class="sec"><div class="wrap"><h2 class="h2">${t('programa')}</h2>
+ <div class="chips">${e.prog.map((p,i)=>`<button class="chip ${i===DIA?'on':''}" data-dia="${i}">${p.dia}</button>`).join('')}</div>
+ <h3 style="font:italic 400 1.2rem var(--serif);color:var(--muted)">${d.fecha}</h3>
+ ${d.slots.map((s,i)=>{const id=E+DIA+'-'+i;return `<div class="slot${s.bal?' bal':''}"><span class="h">${s.h}</span><div><b>${s.t}</b><p class="meta">${meta(s)}</p></div><button class="fav ${favs.has(id)?'on':''}" data-fav="${id}" aria-label="favorito">★</button></div>`}).join('')}
+ <p class="note">Programa provisorio: 4 salas de taller a la vez y un baile cada noche.</p></div></section>`}
+
+function explorar(e){const tabs=['inter','musicos','anexos','antes','lugar'];let body='';
+ if(SUB==='inter')body=E==='ba'?equipo():vacioMsg();
+ if(SUB==='musicos')body=e.musicos.length?`<div class="grid">${e.musicos.map(m=>card(m[0],m[2],`<span class="tag">${m[1]}</span>`)).join('')}</div>`:vacioMsg();
+ if(SUB==='anexos'){const f=['todo','bailes','online','presencial'];const it=e.anexos.filter(a=>FIL==='todo'||a[0]===FIL);
+  body=`<div class="chips">${f.map(x=>`<button class="chip ${x===FIL?'on':''}" data-fil="${x}">${t(x)}</button>`).join('')}</div>`+(it.length?`<div class="grid">${it.map(a=>card(a[1],a[2],st(a[3]))).join('')}</div>`:vacioMsg())}
+ if(SUB==='antes')body=e.antes.length?`<div class="grid">${e.antes.map(a=>card(a[0],a[1],st(a[2]))).join('')}</div>`:vacioMsg();
+ if(SUB==='lugar')body=`<div class="grid">${card(e.sede[0],e.sede[1],'<span class="tag">'+t('sedeprev')+'</span>')}${e.alt?card(e.alt,'',`<span class="tag tag--wait">${t('alternativa')}</span>`):''}</div>`;
+ return `<section class="sec"><div class="wrap"><h2 class="h2">${t('explorar')}</h2>
+ <div class="chips">${tabs.map(x=>`<button class="chip ${x===SUB?'on':''}" data-sub="${x}">${t(x)}</button>`).join('')}</div>${body}</div></section>`}
+
+function entradas(){return `<section class="sec"><div class="wrap"><h2 class="h2">${t('entradasT')}</h2>
+ <div class="grid">${PASES.map(p=>`<div class="card"><h3>${p[0]}</h3><p class="meta">${p[1]}</p>${
+  p[2]?`<p class="price">${pesos(p[2])}<small>${t('preventa')} · ${t('luego')} ${pesos(p[3])}</small></p>`:p[3]?`<p class="price">${pesos(p[3])}</p>`:`<p class="price">${t('adefinir')}</p>`
+ }<p><button class="btn btn--red" data-res>${t('pagar')}</button></p></div>`).join('')}</div>
+ <p id="msg"></p><p class="note">Precios propuestos, a confirmar. Venta prevista con Passline.</p></div></section>`}
+
+function misentradas(){const f=[...favs].filter(x=>x.startsWith(E));return `<section class="sec"><div class="wrap"><h2 class="h2">${t('misentradas')}</h2><p class="lede">${t('sinentradas')}</p>
+ <h2 class="h2" style="margin-top:40px">${t('favs')}</h2>${f.length?f.map(id=>{const[d,i]=id.slice(E.length).split('-');const dd=ED[E].prog[d];const s=dd&&dd.slots[i];return s?`<div class="slot"><span class="h">${dd.dia}</span><div><b>${s.t}</b><p class="meta">${s.h} · ${meta(s)}</p></div><span></span></div>`:''}).join(''):`<p class="lede">${t('sinfavs')}</p>`}</div></section>`}
+
+function profes(){const p=DZ[PI],k=p[0],sv=store[k]||{},ses=[];
+ ED.ba.prog.forEach(d=>d.slots.forEach(s=>{if(s.dz===k)ses.push([d.dia,s])}));
+ const hrs=ses.reduce((a,[,s])=>{const[x,y]=s.h.split('–').map(v=>{const[h,m]=v.split(':');return +h+m/60});return a+(y-x)},0);
+ const f=(id,lab,type='input')=>`<div><label for="${id}">${lab}</label>${type==='input'?`<input id="${id}" data-pf="${id}" value="${esc(sv[id]||'')}">`:`<textarea id="${id}" data-pf="${id}" rows="3">${esc(sv[id]||'')}</textarea>`}</div>`;
+ return `<section class="pband"><div class="wrap"><h2>${t('ptit')}</h2><p>${t('pint')}</p></div></section>
+ <section class="sec"><div class="wrap"><p style="font-weight:500;color:var(--ink)">${t('elegi')}</p>
+ <div class="chips">${DZ.map((d,i)=>`<button class="chip ${i===PI?'on':''}" data-pi="${i}">${d[0]}</button>`).join('')}</div>
+ <h2 class="h2">${k}</h2><p class="lede">${p[1]} · ${hrs} ${t('horas')} · ${ses.length} talleres</p>
+ <div class="form">${f('nombre',t('nombre'))}${f('contacto',t('contacto'))}<div><label for="musica">${t('musica')}</label><select id="musica" data-pf="musica">${['adef','vivo','grab'].map(o=>`<option value="${o}" ${sv.musica===o?'selected':''}>${t(o)}</option>`).join('')}</select></div></div>
+ <div class="form">${f('bio',t('bio'),'ta')}</div>
+ <div class="cmp"><div class="hd l">${t('propuesta')}</div><div class="hd r">${t('tuver')}</div>
+ ${ses.map(([dia,s],i)=>`<div class="l"><span class="t">${dia} · ${s.h}</span><b>${s.t}</b><span class="meta">${s.sala}</span></div><div><textarea rows="2" data-pf="s${i}" aria-label="${t('tuver')}" placeholder="${t('vacio')}">${esc(sv['s'+i]||'')}</textarea></div>`).join('')}</div>
+ <div class="form">${f('obs',t('obs'),'ta')}</div>
+ <button class="btn btn--red" data-save>${t('enviar')}</button><p id="pmsg"></p>
+ <h2 class="h2" style="margin-top:56px">${t('pq')}</h2><ol class="q">${PQ.map(q=>`<li>${q}</li>`).join('')}</ol></div></section>`}
+
+const VIEWS={inicio,programa,explorar,entradas,misentradas,profes},ORDER=['inicio','programa','explorar','entradas','misentradas','profes'];
+function render(){const e=ED[E];document.body.className=e.css;document.documentElement.lang=L;
+ $('brand').textContent=e.nombre;document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
+ const links=ORDER.map(v=>`<a data-go="${v}" class="${v===V?'on':''} ${v==='profes'?'pr':''}">${t(v)}</a>`).join('');$('nav').innerHTML=links;$('tabbar').innerHTML=links;
+ $('eds').innerHTML=Object.entries(ED).map(([k,x])=>`<button class="ed ${k===E?'on':''}" data-ed="${k}">${x.nombre.replace(' 2027','')}<small>${x.sub2}</small></button>`).join('');
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('main').innerHTML=VIEWS[V](e);
+ $('pie').innerHTML=`${e.nombre} · ${t('siguenos')}: <a href="https://www.instagram.com/legrandbal/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@legrandbal" target="_blank" rel="noopener">YouTube</a> · Facebook · TikTok`;}
+function save(){const k=DZ[PI][0],o={};document.querySelectorAll('[data-pf]').forEach(x=>{if(x.value)o[x.dataset.pf]=x.value});store[k]=o;
+ try{localStorage.setItem('lgb_profes',JSON.stringify(store))}catch(e){}$('pmsg').textContent=t('guardado')}
+document.addEventListener('click',ev=>{const x=ev.target.closest('[data-go],[data-ed],[data-l],[data-dia],[data-sub],[data-fil],[data-fav],[data-res],[data-pi],[data-save]');if(!x)return;
+ if(x.hasAttribute('data-save')){save();return}
+ if(x.hasAttribute('data-res')){$('msg').textContent=t('maqueta');return}
+ if(x.dataset.go){V=x.dataset.go;scrollTo(0,0)}if(x.dataset.ed){E=x.dataset.ed;DIA=0;FIL='todo';if(V==='profes'&&E!=='ba')V='inicio'}if(x.dataset.l)L=x.dataset.l;
+ if(x.dataset.dia)DIA=+x.dataset.dia;if(x.dataset.sub)SUB=x.dataset.sub;if(x.dataset.fil)FIL=x.dataset.fil;if(x.dataset.pi)PI=+x.dataset.pi;
+ if(x.dataset.fav){const id=x.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem('lgb_favs',JSON.stringify([...favs]))}catch(e){}}
+ render()});
+render();
+}
+</script>
+</body>
+</html>
